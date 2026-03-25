@@ -55,10 +55,12 @@ export const ExerciseCard = ({
   onRemoveTailSet,
   onDeleteSet
 }: Props) => (
-  <section className="rounded-lg border border-slate-300 bg-white p-4 shadow-sm">
-    <div className="flex items-center justify-between gap-2">
-      <h2 className="text-lg font-bold">{exercise.exerciseCategory}：{exercise.exerciseName}</h2>
-      <div className="flex gap-1">
+  <section className="rounded-lg border border-slate-300 bg-white p-3 shadow-sm sm:p-4">
+    <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+      <h2 className="text-base font-bold break-words sm:text-lg">
+        {exercise.exerciseCategory}：{exercise.exerciseName}
+      </h2>
+      <div className="flex flex-wrap gap-1">
         <button
           type="button"
           className="rounded bg-slate-200 px-2 py-1 text-xs disabled:opacity-40"
@@ -100,7 +102,7 @@ export const ExerciseCard = ({
     </button>
 
     <div className="mt-4 space-y-2">
-      <div className="grid grid-cols-[40px_1fr_1fr_28px_28px] items-center gap-2 px-1 text-xs font-semibold text-slate-600">
+      <div className="grid grid-cols-[32px_minmax(0,1fr)_minmax(0,1fr)_24px_24px] items-center gap-2 px-1 text-[11px] font-semibold text-slate-600 sm:grid-cols-[40px_minmax(0,1fr)_minmax(0,1fr)_28px_28px] sm:text-xs">
         <span>セット</span>
         {exercise.recordType === "weight_reps" && (
           <>
@@ -116,7 +118,7 @@ export const ExerciseCard = ({
       {exercise.sets.map((set, index) => (
         <div
           key={set.id}
-          className={`grid grid-cols-[40px_1fr_1fr_28px_28px] items-center gap-2 rounded ${
+          className={`grid grid-cols-[32px_minmax(0,1fr)_minmax(0,1fr)_24px_24px] items-center gap-2 rounded sm:grid-cols-[40px_minmax(0,1fr)_minmax(0,1fr)_28px_28px] ${
             set.completed ? "bg-emerald-50" : ""
           }`}
         >
@@ -124,7 +126,7 @@ export const ExerciseCard = ({
           {exercise.recordType === "weight_reps" && (
             <>
               <input
-                className="rounded border px-2 py-1"
+                className="w-full min-w-0 rounded border px-2 py-1 text-sm"
                 inputMode="decimal"
                 placeholder="kg"
                 value={set.weightKg}
@@ -133,7 +135,7 @@ export const ExerciseCard = ({
                 }
               />
               <input
-                className="rounded border px-2 py-1"
+                className="w-full min-w-0 rounded border px-2 py-1 text-sm"
                 inputMode="numeric"
                 placeholder="回"
                 value={set.reps}
@@ -146,7 +148,7 @@ export const ExerciseCard = ({
           {exercise.recordType === "reps_only" && (
             <>
               <input
-                className="col-span-2 rounded border px-2 py-1"
+                className="col-span-2 w-full min-w-0 rounded border px-2 py-1 text-sm"
                 inputMode="numeric"
                 placeholder="回"
                 value={set.reps}
@@ -159,8 +161,8 @@ export const ExerciseCard = ({
           {exercise.recordType === "duration" && (
             <>
               <input
-                className="col-span-2 rounded border px-2 py-1"
-                placeholder="MM:SS or HH:MM:SS"
+                className="col-span-2 w-full min-w-0 rounded border px-2 py-1 text-sm"
+                placeholder="MM:SS"
                 value={set.durationText}
                 onChange={(e) =>
                   onSetValueChange(exercise.exerciseId, set.id, "durationText", e.target.value)
@@ -170,7 +172,7 @@ export const ExerciseCard = ({
           )}
           <input
             type="checkbox"
-            className="h-4 w-4 justify-self-center"
+            className="h-4 w-4 justify-self-center sm:h-4 sm:w-4"
             checked={set.completed}
             onChange={(e) =>
               onToggleSetComplete(exercise.exerciseId, set.id, e.target.checked)
